@@ -74,7 +74,11 @@ def test_get_agents_2026_counts():
     assert len(get_agents(2026)) == 24
     assert len(get_agents(2026, qualified_only=True)) == 22
     assert len(get_agents(2026, finalists_only=True)) == 4
-    assert len(get_agents(2026, winners_only=True)) == 0
+    assert set(get_agents(2026, winners_only=True)) == {
+        "han_agents.han2026.team_21049.negotiatorx.negotiator.NegotiatorX",
+        "han_agents.han2026.team_21099.equinox.Equinox",
+        "han_agents.han2026.team_22280.aegis_agent_r168.AegisR168FinalNegotiator",
+    }
 
 
 @mark.parametrize("path", NONLLM_2026, ids=[p.split(".")[2] for p in NONLLM_2026])
